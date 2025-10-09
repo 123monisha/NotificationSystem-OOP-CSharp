@@ -1,0 +1,81 @@
+using System;
+
+public class ComplexNumber
+{
+    public double Real { get; set; }
+    public double Imaginary { get; set; }
+
+    public ComplexNumber(double real, double imaginary)
+    {
+        Real = real;
+        Imaginary = imaginary;
+    }
+
+    // Overload +
+    public static ComplexNumber operator +(ComplexNumber c1, ComplexNumber c2)
+    {
+        return new ComplexNumber(c1.Real + c2.Real, c1.Imaginary + c2.Imaginary);
+    }
+
+    // Overload -
+    public static ComplexNumber operator -(ComplexNumber c1, ComplexNumber c2)
+    {
+        return new ComplexNumber(c1.Real - c2.Real, c1.Imaginary - c2.Imaginary);
+    }
+
+    // Overload *
+    public static ComplexNumber operator *(ComplexNumber c1, ComplexNumber c2)
+    {
+        double real = c1.Real * c2.Real - c1.Imaginary * c2.Imaginary;
+        double imag = c1.Real * c2.Imaginary + c1.Imaginary * c2.Real;
+        return new ComplexNumber(real, imag);
+    }
+
+    // Overload ==
+    public static bool operator ==(ComplexNumber c1, ComplexNumber c2)
+    {
+        return c1.Real == c2.Real && c1.Imaginary == c2.Imaginary;
+    }
+
+    // Overload !=
+    public static bool operator !=(ComplexNumber c1, ComplexNumber c2)
+    {
+        return !(c1 == c2);
+    }
+
+    public override string ToString()
+    {
+        return $"{Real} + {Imaginary}i";
+    }
+
+    // Override Equals and GetHashCode (for == and != best practice)
+    public override bool Equals(object obj)
+    {
+        if (obj is ComplexNumber c)
+            return this == c;
+        return false;
+    }
+
+    public override int GetHashCode()
+    {
+        return Real.GetHashCode() ^ Imaginary.GetHashCode();
+    }
+}
+
+// Program
+class Program
+{
+    static void Main()
+    {
+        ComplexNumber c1 = new ComplexNumber(2, 3);
+        ComplexNumber c2 = new ComplexNumber(1, 4);
+
+        Console.WriteLine("c1 + c2 = " + (c1 + c2));
+        Console.WriteLine("c1 - c2 = " + (c1 - c2));
+        Console.WriteLine("c1 * c2 = " + (c1 * c2));
+
+        ComplexNumber c3 = new ComplexNumber(2, 3);
+        Console.WriteLine("c1 == c3? " + (c1 == c3));
+        Console.WriteLine("c1 != c2? " + (c1 != c2));
+    }
+}
