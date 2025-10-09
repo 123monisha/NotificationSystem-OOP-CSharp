@@ -1,0 +1,59 @@
+using System;
+
+// Base class
+public class Person
+{
+    public string Name;
+    public int Age;
+
+    // Default constructor
+    public Person() : this("Unknown", 0)  // constructor chaining
+    {
+    }
+
+    // Parameterized constructor
+    public Person(string name, int age)
+    {
+        Name = name;
+        Age = age;
+    }
+
+    public void ShowInfo()
+    {
+        Console.WriteLine($"Name: {Name}, Age: {Age}");
+    }
+}
+
+// Derived class
+public class Student : Person
+{
+    public string School;
+
+    // Parameterized constructor calls base constructor
+    public Student(string name, int age, string school) : base(name, age)
+    {
+        School = school;
+    }
+
+    public void ShowStudentInfo()
+    {
+        ShowInfo();
+        Console.WriteLine($"School: {School}");
+    }
+}
+
+// Program
+class Program
+{
+    static void Main()
+    {
+        Person p1 = new Person();
+        p1.ShowInfo();
+
+        Person p2 = new Person("Alice", 25);
+        p2.ShowInfo();
+
+        Student s = new Student("Bob", 20, "Greenwood High");
+        s.ShowStudentInfo();
+    }
+}
