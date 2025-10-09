@@ -1,52 +1,30 @@
-# 💬 Notification System in C# (OOP Practice)
+# C# OOP Practice Examples
 
-## 📘 Description
-This project demonstrates the use of **Dependency Inversion Principle (DIP)** in C# using **interfaces** and **dependency injection**.  
-It shows how to send notifications (Email, SMS, Push) through a common interface, promoting **loose coupling** and **flexible code design**. 🚀
-
----
-
-## 🛠️ Features
-- Implements **Dependency Inversion Principle (DIP)**
-- Uses **interfaces** to achieve loose coupling
-- Demonstrates **Dependency Injection** through constructors
-- Supports multiple notification types:
-  - 📧 Email Notification
-  - 📱 SMS Notification
-  - 🔔 Push Notification
+## Description
+A small collection of C# OOP examples demonstrating **Notification System (DIP)**, **Constructor Chaining**, and **Operator Overloading**. Ideal for beginners and interview practice.
 
 ---
 
-## 💡 Concept Overview
-In this project:
-- `INotification` → Interface defining the `send()` method
-- `EmailNotification`, `SMSNotification`, `PushNotification` → Classes implementing the interface
-- `NotificationService` → Uses dependency injection to send messages without being tightly coupled to any specific notification type
+## Examples
 
-This ensures that adding a **new notification type** doesn’t require changing the existing service logic.
+1. **Notification System**  
+   - Uses interfaces and dependency injection to send Email, SMS, and Push notifications.  
+   - Shows **loose coupling** and **flexible design**.
 
----
+2. **Constructor Chaining**  
+   - Demonstrates `this(...)` and `base(...)` to chain constructors in base and derived classes.
 
-## 🧮 Example Output
-email sent : Hello via Email!
-email sent : Hello via SMS!
-email sent : Hello via Push!
-
+3. **Operator Overloading**  
+   - Overloads operators (`+`, `-`, `*`, `==`, `!=`) for a `ComplexNumber` class.  
+   - Overrides `ToString()`, `Equals()`, and `GetHashCode()`.
 
 ---
 
-## 🧑‍💻 How to Run
-1. Copy the code into a file named **Notification_System.cs**
-2. Open the file in **Visual Studio** or **VS Code**
-3. Run the program using **C# compiler** or `dotnet run`
+## How to Run
+- Open the folder in **Visual Studio** or **VS Code**  
+- Compile and run each example to see the output
 
 ---
 
-## 🏷️ Project Type
-C# Console Application — Object-Oriented Programming (OOP) Practice
-
----
-
-## 🌟 Author
-👩‍💻 **Monisha Ishwar Moger**  
-📬 Passionate about learning .NET and OOP design principles
+## Author
+**Monisha Ishwar Moger**
