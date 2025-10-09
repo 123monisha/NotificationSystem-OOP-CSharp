@@ -1,7 +1,7 @@
 # C# OOP Practice Examples
 
 ## Description
-A small collection of C# OOP examples demonstrating **Notification System (DIP)**, **Constructor Chaining**, and **Operator Overloading**. Ideal for beginners and interview practice.
+A small collection of C# OOP examples demonstrating **Notification System (DIP)**, **Constructor Chaining**, and **Operator Overloading**. Ideal for beginners and interview practice
 
 ---
 
